@@ -3984,7 +3984,7 @@ function toggleFaq(element) {
     </div>
 
     <div class="clone-cta-form-card">
-      <form id="clone-cta-demo-form" name="zailux-business-enquiry" onsubmit="event.preventDefault(); document.getElementById('clone-cta-demo-form').style.display='none'; document.getElementById('clone-cta-success-msg').style.display='block';">
+      <form id="clone-cta-demo-form" name="zailux-business-enquiry" onsubmit="event.preventDefault(); submitZailuxEnquiry(this);">
 
         <div class="clone-cta-form-row">
           <div class="clone-cta-form-group clone-cta-form-col">
@@ -4113,6 +4113,64 @@ function toggleFaq(element) {
 
         <button type="submit" class="clone-cta-form-btn">Let's Discuss Your Business</button>
       </form>
+
+      <script>
+        async function submitZailuxEnquiry(form) {
+          const button = form.querySelector('button[type="submit"]');
+          let status = form.querySelector('[data-zailux-form-status]');
+          if (!status) {
+            status = document.createElement('p');
+            status.setAttribute('data-zailux-form-status', 'true');
+            status.setAttribute('role', 'status');
+            status.style.cssText = 'margin-top:14px;font-size:14px;color:#c084fc;';
+            button.insertAdjacentElement('afterend', status);
+          }
+
+          const formData = new FormData(form);
+          const payload = {
+            first_name: String(formData.get('first_name') || '').trim(),
+            last_name: String(formData.get('last_name') || '').trim(),
+            email: String(formData.get('email') || '').trim(),
+            phone: String(formData.get('phone') || '').trim(),
+            company: String(formData.get('company') || '').trim(),
+            website: String(formData.get('website') || '').trim(),
+            industry: String(formData.get('contact.industry__sector') || ''),
+            monthlyInboundCalls: String(formData.get('contact.monthly_call_volume') || ''),
+            outboundLeads: String(formData.get('contact.outbound_leads_per_month') || ''),
+            businessNeeds: formData.getAll('businessNeeds'),
+            plan: String(formData.get('contact.what_plan_are_you_interested_in') || ''),
+            additionalInterests: formData.getAll('additionalInterests'),
+            businessDetails: String(formData.get('contact.main_problem__need') || '').trim()
+          };
+
+          button.disabled = true;
+          const originalText = button.textContent;
+          button.textContent = 'Sending...';
+          status.textContent = 'Sending your enquiry securely...';
+
+          try {
+            const response = await fetch('https://zailux-form-connector.blairross.workers.dev/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            let result = {};
+            try { result = await response.json(); } catch (_) {}
+            if (!response.ok || !result.success) {
+              throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
+            }
+
+            form.style.display = 'none';
+            document.getElementById('clone-cta-success-msg').style.display = 'block';
+          } catch (error) {
+            status.textContent = error.message || 'Something went wrong. Please try again.';
+            status.style.color = '#fca5a5';
+            button.disabled = false;
+            button.textContent = originalText;
+          }
+        }
+      </script>
 
       <div id="clone-cta-success-msg" class="clone-cta-form-success">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>

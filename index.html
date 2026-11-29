@@ -4020,7 +4020,7 @@ function toggleFaq(element) {
     </div>
 
     <div class="clone-cta-form-card">
-      <form id="clone-cta-demo-form" name="zailux-business-enquiry" onsubmit="event.preventDefault(); submitZailuxEnquiry(this);">
+      <form id="clone-cta-demo-form" name="zailux-business-enquiry" novalidate onsubmit="event.preventDefault(); submitZailuxEnquiry(this);">
 
         <div class="clone-cta-form-row">
           <div class="clone-cta-form-group clone-cta-form-col">
@@ -4163,15 +4163,26 @@ function toggleFaq(element) {
           }
 
           const emailInput = form.querySelector('[name="email"]');
+          const phoneInput = form.querySelector('[name="phone"]');
           const emailValue = String(emailInput?.value || '').trim();
+          const phoneValue = String(phoneInput?.value || '').trim();
           const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue);
+          const phoneCharactersValid = /^\+?[0-9\s().-]+$/.test(phoneValue);
+          const phoneDigits = phoneValue.replace(/\D/g, '');
+          const validPhone = phoneCharactersValid && phoneDigits.length >= 7 && phoneDigits.length <= 15;
 
+          status.style.color = '#fca5a5';
           if (!validEmail) {
             status.textContent = 'Please enter a valid email address (for example, name@example.com).';
-            status.style.color = '#fca5a5';
             emailInput?.focus();
             return;
           }
+          if (!validPhone) {
+            status.textContent = 'Please enter a valid phone number using digits only, including your country code.';
+            phoneInput?.focus();
+            return;
+          }
+          status.textContent = '';
 
           const formData = new FormData(form);
           const payload = {

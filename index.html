@@ -4164,7 +4164,7 @@ function toggleFaq(element) {
 
           const emailInput = form.querySelector('[name="email"]');
           const emailValue = String(emailInput?.value || '').trim();
-          const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(emailValue);
+          const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue);
 
           if (!validEmail) {
             status.textContent = 'Please enter a valid email address (for example, name@example.com).';

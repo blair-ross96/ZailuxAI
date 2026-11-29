@@ -3975,7 +3975,43 @@ function toggleFaq(element) {
       border: 1px solid rgba(124, 58, 237, 0.35) !important;
     }
 
-  </style>
+  
+    /* Zailux GHL calendar modal */
+    .zailux-calendar-modal[hidden] { display: none !important; }
+    .zailux-calendar-modal {
+      position: fixed; inset: 0; z-index: 999999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(4, 2, 12, 0.86);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .zailux-calendar-panel {
+      position: relative; width: min(100%, 980px); height: min(88vh, 900px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #090311; border: 1px solid rgba(162, 89, 255, 0.45);
+      border-radius: 18px; box-shadow: 0 24px 80px rgba(0,0,0,.55);
+    }
+    .zailux-calendar-header {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 18px 22px; color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .zailux-calendar-header h3 { margin: 0 0 5px; color: #fff; font: 700 20px/1.3 'Sora', sans-serif; }
+    .zailux-calendar-header p { margin: 0; color: #c4b5d8; font: 14px/1.45 'Inter', sans-serif; }
+    .zailux-calendar-close {
+      flex: 0 0 40px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+      background: rgba(255,255,255,.1); color: #fff; font-size: 30px;
+      line-height: 1; cursor: pointer;
+    }
+    .zailux-calendar-close:hover { background: #7135e8; }
+    #zailux-calendar-frame { display: block; width: 100%; flex: 1 1 auto; min-height: 0; border: 0; background: #fff; }
+    @media (max-width: 640px) {
+      .zailux-calendar-modal { padding: 0; }
+      .zailux-calendar-panel { width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: 0; }
+      .zailux-calendar-header { padding: 15px 16px; }
+      .zailux-calendar-header h3 { font-size: 17px; }
+      .zailux-calendar-header p { font-size: 12px; }
+    }
+</style>
 
   <div class="clone-cta-form-container">
     <div class="clone-cta-form-header">
@@ -4161,8 +4197,18 @@ function toggleFaq(element) {
               throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
             }
 
-            form.style.display = 'none';
-            document.getElementById('clone-cta-success-msg').style.display = 'block';
+            // Open the GHL calendar only after the enquiry has been saved successfully.
+            const calendarModal = document.getElementById('zailux-calendar-modal');
+            const calendarFrame = document.getElementById('zailux-calendar-frame');
+            const calendarUrl = new URL('https://api.leadconnectorhq.com/widget/booking/qhJtpLv2CoNrzcYCnKDA');
+            calendarUrl.searchParams.set('first_name', payload.first_name);
+            calendarUrl.searchParams.set('last_name', payload.last_name);
+            calendarUrl.searchParams.set('email', payload.email);
+            calendarUrl.searchParams.set('phone', payload.phone);
+            calendarFrame.src = calendarUrl.toString();
+            calendarModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            calendarModal.querySelector('.zailux-calendar-close').focus();
           } catch (error) {
             status.textContent = error.message || 'Something went wrong. Please try again.';
             status.style.color = '#fca5a5';
@@ -4175,8 +4221,44 @@ function toggleFaq(element) {
       <div id="clone-cta-success-msg" class="clone-cta-form-success">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
         <h4>Thank You!</h4>
-        <p>Your details have been submitted successfully. Our team will be in touch shortly.</p>
+        <p>Your details have been submitted successfully. Please choose a time for your Discovery &amp; Strategy Call.</p>
       </div>
+
+      <div id="zailux-calendar-modal" class="zailux-calendar-modal" hidden role="dialog" aria-modal="true" aria-labelledby="zailux-calendar-title">
+        <div class="zailux-calendar-panel">
+          <div class="zailux-calendar-header">
+            <div>
+              <h3 id="zailux-calendar-title">Book Your Discovery &amp; Strategy Call</h3>
+              <p>Choose a date and time that works for you.</p>
+            </div>
+            <button type="button" class="zailux-calendar-close" aria-label="Close booking calendar" onclick="closeZailuxCalendar()">&#215;</button>
+          </div>
+          <iframe
+            id="zailux-calendar-frame"
+            title="Zailux Discovery and Strategy Call booking calendar"
+            src="about:blank"
+            allow="payment"
+            scrolling="no"></iframe>
+        </div>
+      </div>
+      <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+      <script>
+        function closeZailuxCalendar() {
+          const modal = document.getElementById('zailux-calendar-modal');
+          const frame = document.getElementById('zailux-calendar-frame');
+          modal.hidden = true;
+          frame.src = 'about:blank';
+          document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function(event) {
+          if (event.key === 'Escape') closeZailuxCalendar();
+        });
+
+        document.getElementById('zailux-calendar-modal').addEventListener('click', function(event) {
+          if (event.target === this) closeZailuxCalendar();
+        });
+      </script>
     </div>
   </div>
 </div>

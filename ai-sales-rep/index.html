@@ -127,7 +127,7 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
 .demo-field input,.demo-field select{width:100%;min-height:46px;padding:12px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#08070d;color:#fff;font:13px Inter,Arial,sans-serif;outline:none}
 .demo-field input:focus,.demo-field select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.13)}
 .demo-phone-row{display:grid;grid-template-columns:145px 1fr;gap:9px}
-.demo-consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:#aaa4b5;font-size:11px;line-height:1.65}
+.demo-consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:#aaa4b5;font-size:11px;line-height:1.65}.demo-call-hours-note{display:block;margin-top:5px;color:#a9a1b5;line-height:1.7}.demo-call-hours-note strong{color:#dbeafe;font-weight:600}
 .demo-consent input{margin-top:3px;accent-color:#3b82f6;flex:0 0 auto}
 .demo-consent a{color:#bfdbfe;text-underline-offset:3px}
 .demo-submit{width:100%;border:0;cursor:pointer;margin-top:2px}
@@ -511,7 +511,7 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
        <div class="demo-field"><label for="demo-last-name">Last name *</label><input id="demo-last-name" name="last_name" autocomplete="family-name" required maxlength="80" placeholder="Last name"></div>
        <div class="demo-field"><label for="demo-company-name">Company name (Optional)</label><input id="demo-company-name" name="company_name" autocomplete="organization" maxlength="120" placeholder="Company name"></div>
        <div class="demo-field"><label for="demo-email">Email address (Optional)</label><input id="demo-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email address"></div>
-       <div class="demo-field" style="grid-column:1/-1"><label for="demo-phone">Phone number *</label><input id="demo-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="+44 7460 045904" aria-describedby="demo-phone-note"><small class="demo-phone-note" id="demo-phone-note">Enter your country’s area code (e.g. +44, +61, +1)</small></div>
+       <div class="demo-field" style="grid-column:1/-1"><label for="demo-phone">Phone number *</label><input id="demo-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="+44 7460 045904" aria-describedby="demo-phone-note"><small class="demo-phone-note" id="demo-phone-note">Enter your country’s area code (e.g. +44, +61, +1)</small><small class="demo-phone-note demo-call-hours-note"><strong>Demo call availability:</strong> To comply with applicable telemarketing and automated calling regulations, demo calls are available between 8:00am and 8:00pm in the local time zone of the phone number provided. If you request a demo outside these hours, we’ll contact you during the next available calling window.</small></div>
       </div>
       <label class="demo-consent" for="demo-consent"><input id="demo-consent" name="consent" type="checkbox" required><span>I request one automated test call to the number provided. My details will be used to handle this request in accordance with the <a href="/#section-C3FYzlynDf" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
       <button class="btn btn-primary sales-primary demo-submit" type="submit" id="demo-call-submit">Call Me for a Demo <span aria-hidden="true">↗</span></button>

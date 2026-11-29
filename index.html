@@ -4240,18 +4240,13 @@ function toggleFaq(element) {
               throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
             }
 
-            // Open the GHL calendar only after the enquiry has been saved successfully.
-            const calendarModal = document.getElementById('zailux-calendar-modal');
-            const calendarFrame = document.getElementById('zailux-calendar-frame');
+            // Redirect to the standalone GHL booking page after the enquiry has been saved successfully.
             const calendarUrl = new URL('https://api.leadconnectorhq.com/widget/booking/qhJtpLv2CoNrzcYCnKDA');
             calendarUrl.searchParams.set('first_name', payload.first_name);
             calendarUrl.searchParams.set('last_name', payload.last_name);
             calendarUrl.searchParams.set('email', payload.email);
             calendarUrl.searchParams.set('phone', payload.phone);
-            calendarFrame.src = calendarUrl.toString();
-            calendarModal.hidden = false;
-            document.body.style.overflow = 'hidden';
-            calendarModal.querySelector('.zailux-calendar-close').focus();
+            window.location.assign(calendarUrl.toString());
           } catch (error) {
             status.textContent = error.message || 'Something went wrong. Please try again.';
             status.style.color = '#fca5a5';

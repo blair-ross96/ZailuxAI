@@ -4201,6 +4201,27 @@ function toggleFaq(element) {
             businessDetails: String(formData.get('contact.main_problem__need') || '').trim()
           };
 
+          // Final guard: never send malformed email or phone values to the server.
+          const finalEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email);
+          const finalPhoneDigits = payload.phone.replace(/\D/g, '');
+          const finalPhoneValid = /^\+?[0-9\s().-]+$/.test(payload.phone) &&
+            finalPhoneDigits.length >= 7 &&
+            finalPhoneDigits.length <= 15;
+
+          if (!finalEmailValid) {
+            status.textContent = 'Please enter a valid email address (for example, name@example.com).';
+            status.style.color = '#fca5a5';
+            emailInput?.focus();
+            return;
+          }
+
+          if (!finalPhoneValid) {
+            status.textContent = 'Please enter a valid phone number using digits only, including your country code.';
+            status.style.color = '#fca5a5';
+            phoneInput?.focus();
+            return;
+          }
+
           button.disabled = true;
           const originalText = button.textContent;
           button.textContent = 'Sending...';

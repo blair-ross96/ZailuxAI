@@ -81,6 +81,15 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
 .platform-preview-card{overflow:hidden;border:1px solid rgba(162,89,255,.22);border-radius:19px;background:linear-gradient(155deg,rgba(20,12,29,.94),rgba(8,7,12,.98));box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 24px rgba(162,89,255,.045);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .platform-preview-card:hover{transform:translateY(-4px);border-color:rgba(162,89,255,.48);box-shadow:0 18px 42px rgba(0,0,0,.32),0 0 28px rgba(162,89,255,.13)}
 .platform-mockup{height:220px;padding:0;background:#f4f1fb;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.platform-screenshot-link{border:0;padding:0;background:transparent;text-align:inherit;font:inherit}
+.platform-image-modal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:32px;background:rgba(8,6,14,.88);backdrop-filter:blur(8px)}
+.platform-image-modal.is-open{display:flex}
+.platform-image-modal-content{position:relative;max-width:94vw;max-height:90vh;display:flex;align-items:center;justify-content:center}
+.platform-image-modal img{display:block;max-width:94vw;max-height:90vh;width:auto;height:auto;object-fit:contain;border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.platform-image-modal-close{position:absolute;top:-16px;right:-16px;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:#211632;color:#fff;font-size:25px;line-height:1;cursor:pointer;z-index:2}
+.platform-image-modal-close:hover{background:#7040d8}
+body.platform-modal-open{overflow:hidden}
+@media(max-width:640px){.platform-image-modal{padding:16px}.platform-image-modal-close{top:-12px;right:-8px}}
 .platform-screenshot-link{display:block;width:100%;height:100%;cursor:zoom-in;position:relative}
 .platform-screenshot-link:after{content:"Click to enlarge";position:absolute;right:12px;bottom:12px;padding:6px 10px;border-radius:20px;background:rgba(25,18,38,.82);color:#fff;font-size:11px;opacity:0;transition:opacity .2s ease;pointer-events:none}
 .platform-screenshot-link:hover:after,.platform-screenshot-link:focus-visible:after{opacity:1}
@@ -174,15 +183,15 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
   <div class="section-head"><span class="kicker">A look inside</span><h2 id="platform-preview-title">Your business, <span class="gradient">all in one place.</span></h2><p>Explore the kinds of tools and information available through the Zailux platform.</p></div>
   <div class="platform-preview-grid">
    <article class="platform-preview-card">
-    <div class="platform-mockup"><a class="platform-screenshot-link" href="../images/dashboard.png" target="_blank" rel="noopener" aria-label="Open full-size dashboard screenshot in a new tab"><img class="platform-screenshot" src="../images/dashboard.png" alt="Zailux business dashboard showing analytics, opportunity status and performance metrics" loading="lazy"></a></div>
+    <div class="platform-mockup"><button class="platform-screenshot-link" type="button" data-full-image="../images/dashboard.png" aria-label="Enlarge dashboard screenshot"><img class="platform-screenshot" src="../images/dashboard.png" alt="Zailux business dashboard showing analytics, opportunity status and performance metrics" loading="lazy"></button></div>
     <div class="platform-preview-copy"><span class="platform-preview-label">Preview 01</span><h3>Business Dashboard</h3><p>A central view of activity and key information for your business.</p></div>
    </article>
    <article class="platform-preview-card">
-    <div class="platform-mockup"><a class="platform-screenshot-link" href="../images/conversations.png" target="_blank" rel="noopener" aria-label="Open full-size conversations screenshot in a new tab"><img class="platform-screenshot" src="../images/conversations.png" alt="Zailux conversations inbox showing customer messages across communication channels" loading="lazy"></a></div>
+    <div class="platform-mockup"><button class="platform-screenshot-link" type="button" data-full-image="../images/conversations.png" aria-label="Enlarge conversations screenshot"><img class="platform-screenshot" src="../images/conversations.png" alt="Zailux conversations inbox showing customer messages across communication channels" loading="lazy"></button></div>
     <div class="platform-preview-copy"><span class="platform-preview-label">Preview 02</span><h3>Calls & Conversations</h3><p>Keep track of customer conversations and follow-up context.</p></div>
    </article>
    <article class="platform-preview-card">
-    <div class="platform-mockup"><a class="platform-screenshot-link" href="../images/contacts.png" target="_blank" rel="noopener" aria-label="Open full-size contacts screenshot in a new tab"><img class="platform-screenshot" src="../images/contacts.png" alt="Zailux contacts and CRM showing customer records, business details and tags" loading="lazy"></a></div>
+    <div class="platform-mockup"><button class="platform-screenshot-link" type="button" data-full-image="../images/contacts.png" aria-label="Enlarge contacts screenshot"><img class="platform-screenshot" src="../images/contacts.png" alt="Zailux contacts and CRM showing customer records, business details and tags" loading="lazy"></button></div>
     <div class="platform-preview-copy"><span class="platform-preview-label">Preview 03</span><h3>Contacts & CRM</h3><p>Organise contact details and keep important lead information together.</p></div>
    </article>
   </div>
@@ -548,6 +557,29 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
     </div>
   </div>
 </footer>
+
+<div class="platform-image-modal" id="platformImageModal" role="dialog" aria-modal="true" aria-label="Enlarged platform screenshot">
+ <div class="platform-image-modal-content">
+  <button class="platform-image-modal-close" type="button" aria-label="Close enlarged image">&times;</button>
+  <img src="" alt="" id="platformImageModalImg">
+ </div>
+</div>
+<script>
+(function(){
+ const modal=document.getElementById('platformImageModal');
+ const modalImg=document.getElementById('platformImageModalImg');
+ if(!modal||!modalImg)return;
+ const closeBtn=modal.querySelector('.platform-image-modal-close');
+ let previousFocus=null;
+ function closeModal(){modal.classList.remove('is-open');document.body.classList.remove('platform-modal-open');modalImg.src='';if(previousFocus)previousFocus.focus();}
+ document.querySelectorAll('.platform-screenshot-link[data-full-image]').forEach(function(button){
+  button.addEventListener('click',function(){previousFocus=button;modalImg.src=button.getAttribute('data-full-image');modalImg.alt=button.querySelector('img')?.alt||'Enlarged platform screenshot';modal.classList.add('is-open');document.body.classList.add('platform-modal-open');closeBtn.focus();});
+ });
+ closeBtn.addEventListener('click',closeModal);
+ modal.addEventListener('click',function(event){if(event.target===modal)closeModal();});
+ document.addEventListener('keydown',function(event){if(modal.classList.contains('is-open')&&event.key==='Escape')closeModal();});
+})();
+</script>
 </body>
 </html>
   </div>

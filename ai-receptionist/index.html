@@ -514,53 +514,39 @@ body.platform-modal-open{overflow:hidden}
 
 <script>
 (function(){
- var button=document.getElementById('currency-button'),menu=document.getElementById('currency-menu'),label=document.getElementById('currency-label');
- var monthly=document.getElementById('receptionist-monthly-price'),setup=document.getElementById('receptionist-setup-price'),overage=document.getElementById('receptionist-overage-price');
- var faqOverage=document.getElementById('receptionist-faq-overage-price');
- if(!button||!menu||!label||!monthly||!setup||!overage||!faqOverage)return;
- var dollar=String.fromCharCode(36);var rates={AUD:{label:'AUD A'+dollar,monthly:'A'+dollar+'599',setup:'A'+dollar+'399',overage:'A'+dollar+'0.45'},EUR:{label:'EUR €',monthly:'€369',setup:'€239',overage:'€0.28'},GBP:{label:'GBP £',monthly:'£309',setup:'£209',overage:'£0.23'},USD:{label:'USD '+dollar,monthly:dollar+'429',setup:dollar+'279',overage:dollar+'0.32'}};
- function close(){menu.classList.remove('open');button.setAttribute('aria-expanded','false')}
-
-  function resolveZailuxCurrency(setCurrencyFn) {
-    var saved = '', manual = '', geo = '';
-    try {
-      saved = localStorage.getItem('zailuxPreferredCurrency') || '';
-      manual = localStorage.getItem('zailuxCurrencyManualChoice') || '';
-      geo = localStorage.getItem('zailuxGeoCurrency') || '';
-      if (saved && !manual && !geo) {
-        localStorage.setItem('zailuxCurrencyManualChoice', '1');
-        manual = '1';
-      }
-    } catch (e) {}
-    if (manual && saved) { setCurrencyFn(saved, false); return; }
-    if (geo) { setCurrencyFn(geo, false); return; }
-    setCurrencyFn('GBP', false);
-    fetch('https://ipapi.co/country/', { method: 'GET', mode: 'cors', credentials: 'omit' })
-      .then(function (response) {
-        if (!response.ok) throw new Error('Country lookup unavailable');
-        return response.text();
-      })
-      .then(function (country) {
-        country = country.trim().toUpperCase();
-        var euroCountries = ['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK','AD','MC','SM','VA','ME','XK'];
-        var currency = country === 'GB' ? 'GBP' : country === 'AU' ? 'AUD' : country === 'US' ? 'USD' : euroCountries.indexOf(country) !== -1 ? 'EUR' : 'GBP';
-        try {
-          if (localStorage.getItem('zailuxCurrencyManualChoice') === '1') return;
-          localStorage.setItem('zailuxGeoCurrency', currency);
-          localStorage.setItem('zailuxPreferredCurrency', currency);
-        } catch (e) {}
-        setCurrencyFn(currency, false);
-      })
-      .catch(function () {});
-  }
-
- function setCurrency(curr,persist){var r=rates[curr]||rates.AUD;label.textContent=r.label;monthly.textContent=r.monthly;setup.textContent=r.setup;overage.textContent=r.overage;faqOverage.textContent=r.overage;menu.querySelectorAll('[data-currency]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.currency===curr))});if(persist){try{localStorage.setItem('zailuxPreferredCurrency',curr);localStorage.setItem('zailuxCurrencyManualChoice','1')}catch(e){}}}
- button.addEventListener('click',function(e){e.stopPropagation();var open=!menu.classList.contains('open');menu.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open))});
- menu.querySelectorAll('[data-currency]').forEach(function(b){b.addEventListener('click',function(){setCurrency(b.dataset.currency,true);close()})});
- document.addEventListener('click',function(e){if(!menu.contains(e.target)&&!button.contains(e.target))close()});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
- resolveZailuxCurrency(setCurrency);
- document.querySelectorAll('.inbound-flow-card').forEach(function(card){card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();card.style.setProperty('--mouse-x',(e.clientX-r.left)+'px');card.style.setProperty('--mouse-y',(e.clientY-r.top)+'px')})});
+ var dollar=String.fromCharCode(36);
+ var rates={AUD:{label:'AUD A'+dollar,monthly:'A'+dollar+'599',setup:'A'+dollar+'399',overage:'A'+dollar+'0.45'},EUR:{label:'EUR €',monthly:'€369',setup:'€239',overage:'€0.28'},GBP:{label:'GBP £',monthly:'£309',setup:'£209',overage:'£0.23'},USD:{label:'USD '+dollar,monthly:dollar+'429',setup:dollar+'279',overage:dollar+'0.32'}};
+ function applyCurrency(panel,curr,persist){
+  var r=rates[curr]||rates.AUD, label=panel.querySelector('.currency-button span');
+  var monthly=panel.querySelector('[id="receptionist-monthly-price"]'), setup=panel.querySelector('[id="receptionist-setup-price"]'), menu=panel.querySelector('.currency-menu');
+  if(label)label.textContent=r.label;if(monthly)monthly.textContent=r.monthly;if(setup)setup.textContent=r.setup;
+  document.querySelectorAll('[id="receptionist-overage-price"],[id="receptionist-faq-overage-price"]').forEach(function(el){el.textContent=r.overage});
+  if(menu)menu.querySelectorAll('[data-currency]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.currency===curr))});
+  if(persist){try{localStorage.setItem('zailuxPreferredCurrency',curr);localStorage.setItem('zailuxCurrencyManualChoice','1')}catch(e){}}
+ }
+ function initialCurrency(){
+  try{var saved=localStorage.getItem('zailuxPreferredCurrency')||'',manual=localStorage.getItem('zailuxCurrencyManualChoice')||'',geo=localStorage.getItem('zailuxGeoCurrency')||'';
+   if(saved&&!manual&&!geo){localStorage.setItem('zailuxCurrencyManualChoice','1');manual='1'}
+   if(manual&&saved)return saved;if(geo)return geo;
+  }catch(e){} return 'GBP';
+ }
+ document.querySelectorAll('.pricing-panel').forEach(function(panel){
+  var button=panel.querySelector('.currency-button'),menu=panel.querySelector('.currency-menu');if(!button||!menu)return;
+  function close(){menu.classList.remove('open');button.setAttribute('aria-expanded','false')}
+  button.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var open=!menu.classList.contains('open');menu.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open))});
+  menu.querySelectorAll('[data-currency]').forEach(function(option){option.addEventListener('click',function(e){e.stopPropagation();applyCurrency(panel,option.dataset.currency,true);close()})});
+  document.addEventListener('click',function(e){if(!panel.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  applyCurrency(panel,initialCurrency(),false);
+ });
+ var hasSaved=false;try{hasSaved=!!(localStorage.getItem('zailuxCurrencyManualChoice')||localStorage.getItem('zailuxGeoCurrency'))}catch(e){}
+ if(!hasSaved){fetch('https://ipapi.co/country/',{method:'GET',mode:'cors',credentials:'omit'}).then(function(response){if(!response.ok)throw new Error('Country lookup unavailable');return response.text()}).then(function(country){
+  country=country.trim().toUpperCase();var euroCountries=['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK','AD','MC','SM','VA','ME','XK'];
+  var currency=country==='GB'?'GBP':country==='AU'?'AUD':country==='US'?'USD':euroCountries.indexOf(country)!==-1?'EUR':'GBP';
+  try{if(localStorage.getItem('zailuxCurrencyManualChoice')==='1')return;localStorage.setItem('zailuxGeoCurrency',currency);localStorage.setItem('zailuxPreferredCurrency',currency)}catch(e){}
+  document.querySelectorAll('.pricing-panel').forEach(function(panel){applyCurrency(panel,currency,false)});
+ }).catch(function(){});}
+ document.querySelectorAll('.inbound-flow-card').forEach(function(card){card.addEventListener('pointermove',function(e){var rect=card.getBoundingClientRect();card.style.setProperty('--mouse-x',(e.clientX-rect.left)+'px');card.style.setProperty('--mouse-y',(e.clientY-rect.top)+'px')})});
 })();
 </script>
 
@@ -986,57 +972,7 @@ body.platform-modal-open{overflow:hidden}
 (function(){var toggle=document.querySelector('.nav-toggle'),links=document.querySelector('.nav-links');if(toggle&&links){toggle.addEventListener('click',function(){var open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');});});}var dd=document.querySelector('.nav-dropdown'),dt=document.querySelector('.nav-dropdown-toggle');function closeDropdown(){if(dd){dd.classList.remove('open');if(dt)dt.setAttribute('aria-expanded','false')}}if(dd&&dt){dt.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var open=dd.classList.toggle('open');dt.setAttribute('aria-expanded',String(open))});document.addEventListener('click',closeDropdown);document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDropdown()});}})();
 </script>
 
-<script>
-(function(){
- var button=document.getElementById('currency-button'),menu=document.getElementById('currency-menu'),label=document.getElementById('currency-label');
- var monthly=document.getElementById('receptionist-monthly-price'),setup=document.getElementById('receptionist-setup-price'),overage=document.getElementById('receptionist-overage-price');
- var faqOverage=document.getElementById('receptionist-faq-overage-price');
- if(!button||!menu||!label||!monthly||!setup||!overage||!faqOverage)return;
- var dollar=String.fromCharCode(36);var rates={AUD:{label:'AUD A'+dollar,monthly:'A'+dollar+'599',setup:'A'+dollar+'399',overage:'A'+dollar+'0.45'},EUR:{label:'EUR €',monthly:'€369',setup:'€239',overage:'€0.28'},GBP:{label:'GBP £',monthly:'£309',setup:'£209',overage:'£0.23'},USD:{label:'USD '+dollar,monthly:dollar+'429',setup:dollar+'279',overage:dollar+'0.32'}};
- function close(){menu.classList.remove('open');button.setAttribute('aria-expanded','false')}
 
-  function resolveZailuxCurrency(setCurrencyFn) {
-    var saved = '', manual = '', geo = '';
-    try {
-      saved = localStorage.getItem('zailuxPreferredCurrency') || '';
-      manual = localStorage.getItem('zailuxCurrencyManualChoice') || '';
-      geo = localStorage.getItem('zailuxGeoCurrency') || '';
-      if (saved && !manual && !geo) {
-        localStorage.setItem('zailuxCurrencyManualChoice', '1');
-        manual = '1';
-      }
-    } catch (e) {}
-    if (manual && saved) { setCurrencyFn(saved, false); return; }
-    if (geo) { setCurrencyFn(geo, false); return; }
-    setCurrencyFn('GBP', false);
-    fetch('https://ipapi.co/country/', { method: 'GET', mode: 'cors', credentials: 'omit' })
-      .then(function (response) {
-        if (!response.ok) throw new Error('Country lookup unavailable');
-        return response.text();
-      })
-      .then(function (country) {
-        country = country.trim().toUpperCase();
-        var euroCountries = ['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK','AD','MC','SM','VA','ME','XK'];
-        var currency = country === 'GB' ? 'GBP' : country === 'AU' ? 'AUD' : country === 'US' ? 'USD' : euroCountries.indexOf(country) !== -1 ? 'EUR' : 'GBP';
-        try {
-          if (localStorage.getItem('zailuxCurrencyManualChoice') === '1') return;
-          localStorage.setItem('zailuxGeoCurrency', currency);
-          localStorage.setItem('zailuxPreferredCurrency', currency);
-        } catch (e) {}
-        setCurrencyFn(currency, false);
-      })
-      .catch(function () {});
-  }
-
- function setCurrency(curr,persist){var r=rates[curr]||rates.AUD;label.textContent=r.label;monthly.textContent=r.monthly;setup.textContent=r.setup;overage.textContent=r.overage;faqOverage.textContent=r.overage;menu.querySelectorAll('[data-currency]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.currency===curr))});if(persist){try{localStorage.setItem('zailuxPreferredCurrency',curr);localStorage.setItem('zailuxCurrencyManualChoice','1')}catch(e){}}}
- button.addEventListener('click',function(e){e.stopPropagation();var open=!menu.classList.contains('open');menu.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open))});
- menu.querySelectorAll('[data-currency]').forEach(function(b){b.addEventListener('click',function(){setCurrency(b.dataset.currency,true);close()})});
- document.addEventListener('click',function(e){if(!menu.contains(e.target)&&!button.contains(e.target))close()});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
- resolveZailuxCurrency(setCurrency);
- document.querySelectorAll('.inbound-flow-card').forEach(function(card){card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();card.style.setProperty('--mouse-x',(e.clientX-r.left)+'px');card.style.setProperty('--mouse-y',(e.clientY-r.top)+'px')})});
-})();
-</script>
 
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6ae5666303d93fc521e30094"></script>
 </body>

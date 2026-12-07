@@ -220,6 +220,15 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
 .unified-inbox-dialog>img{display:block;width:100%;height:auto;max-height:calc(94vh - 58px);object-fit:contain;background:#f8fafc}
 @media(max-width:760px){.unified-inbox-layout{grid-template-columns:minmax(0,380px);justify-content:center;gap:20px}.unified-inbox-benefits{max-width:480px}}
 @media(max-width:560px){.unified-inbox-showcase{border-radius:15px}.unified-inbox-image-caption{font-size:9px;padding:10px}.unified-inbox-benefit{padding:15px}.unified-inbox-dialog{width:96vw;max-height:92vh;border-radius:12px}.unified-inbox-dialog>img{max-height:calc(92vh - 58px)}}
+
+/* Embedded AI Sales Rep visualisers */
+.sales-widget-hero{display:block;min-height:520px;width:100%;}
+.sales-widget-visualiser{position:relative;width:100%;overflow:hidden;border:1px solid rgba(96,165,250,.28);border-radius:22px;background:linear-gradient(145deg,rgba(15,18,35,.96),rgba(7,8,15,.98));box-shadow:0 24px 70px rgba(0,0,0,.38),0 0 45px rgba(59,130,246,.09);}
+.sales-widget-visualiser-hero{min-height:500px;height:500px;}
+.sales-widget-visualiser-demo{min-height:620px;height:620px;max-width:900px;margin:0 auto;}
+.sales-widget-visualiser script{display:block;}
+.sales-widget-section{padding-top:76px;padding-bottom:76px;background:linear-gradient(180deg,#07060a,#09060e);}
+@media(max-width:720px){.sales-widget-hero{min-height:500px}.sales-widget-visualiser-hero{height:500px}.sales-widget-visualiser-demo{height:620px;min-height:620px}.sales-widget-section{padding-top:58px;padding-bottom:58px}}
 </style>
 </head>
 <body>
@@ -483,13 +492,9 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
    <div class="hero-actions"><a class="btn btn-primary sales-primary" href="#live-demo">Try the AI Sales Rep <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#pricing">Explore the Pricing</a></div>
    <p class="hero-note">One goal across every channel: contact leads, qualify prospects and move suitable opportunities towards an appointment.</p>
   </div>
-  <div class="hero-art" aria-label="Illustration of an AI Sales Rep following up with leads">
-   <div class="halo" aria-hidden="true" style="border-color:rgba(96,165,250,.22);box-shadow:0 0 70px rgba(59,130,246,.13),inset 0 0 60px rgba(162,89,255,.08)"></div>
-   <div class="phone-card" style="border-color:rgba(96,165,250,.28)">
-    <div class="phone-top"><div class="phone-icon sales-icon" aria-hidden="true">↗</div><div><div class="phone-title">Zailux AI Sales Rep</div><div class="phone-sub">Lead follow-up · Qualification · Booking</div></div><span class="status" style="color:#93c5fd">Ready</span></div>
-    <div class="sales-message" style="margin-top:18px"><div class="demo-label" style="color:#60a5fa">Illustrative conversation</div><p style="font-size:12px;color:#dbeafe;line-height:1.7;margin:0 0 12px">“Hi Alex, I'm following up on your enquiry. Are you still interested in learning more?”</p><div style="height:1px;background:rgba(255,255,255,.08);margin:12px 0"></div><p style="font-size:12px;color:#c4b5fd;line-height:1.7;margin:0">The conversation continues towards qualification and a suitable next step.</p></div>
-    <div class="sales-channel-pills"><span>Voice calls</span><span>SMS</span><span>WhatsApp*</span><span>Social messaging*</span></div>
-    <div class="card-foot"><span>One objective</span><span>More booked opportunities</span></div>
+  <div class="hero-art sales-widget-hero" aria-label="Interactive Zailux AI Sales Rep visualiser">
+   <div class="sales-widget-visualiser sales-widget-visualiser-hero">
+    <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b166cfa063a4e839b553c92"></script>
    </div>
   </div>
  </div>
@@ -498,26 +503,11 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
 
 <section class="trust-strip"><div class="wrap trust-inner"><span>Follow up leads</span><span>Qualify prospects</span><span>Book appointments</span><span>Voice and messaging</span></div></section>
 
- <section class="live-demo-section" id="live-demo">
+ <section class="live-demo-section sales-widget-section" id="live-demo">
   <div class="wrap">
-   <div class="section-head"><span class="kicker">Experience the voice AI</span><h2>Get a call from the <span class="sales-gradient">Zailux AI Sales Rep.</span></h2><p>Enter your details and request a live demonstration call. Experience how Zailux can follow up with a lead, ask relevant questions and guide the conversation towards a next step.</p></div>
-   <div class="voice-demo-layout">
-    <div class="voice-demo-intro"><span class="voice-demo-tag"><span class="dot"></span> PERSONAL TEST CALL</span><h3>Hear how a real conversation could sound.</h3><p>Rather than a scripted video, the voice demo lets you experience the agent directly. Submit your number and the configured demo system will call you.</p><ul class="list"><li>Hear a natural, two-way voice conversation</li><li>Experience lead qualification questions</li><li>See how the AI guides a prospect towards an appointment</li></ul><p class="voice-demo-note">A test call is only initiated when the secure calling integration is connected and confirms your request.</p></div>
-    <article class="live-demo-card voice-demo-card">
-     <div class="live-demo-card-head"><div class="feature-icon sales-icon" aria-hidden="true">☎</div><div><h3>Request your demo call</h3><p>Where should the Zailux AI Sales Rep call you?</p></div></div>
-     <form class="demo-form" id="zailux-demo-call-form" novalidate>
-      <div class="demo-form-grid">
-       <div class="demo-field"><label for="demo-first-name">First name *</label><input id="demo-first-name" name="first_name" autocomplete="given-name" required maxlength="80" placeholder="First name"></div>
-       <div class="demo-field"><label for="demo-last-name">Last name *</label><input id="demo-last-name" name="last_name" autocomplete="family-name" required maxlength="80" placeholder="Last name"></div>
-       <div class="demo-field"><label for="demo-company-name">Company name (Optional)</label><input id="demo-company-name" name="company_name" autocomplete="organization" maxlength="120" placeholder="Company name"></div>
-       <div class="demo-field"><label for="demo-email">Email address (Optional)</label><input id="demo-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Email address"></div>
-       <div class="demo-field" style="grid-column:1/-1"><label for="demo-phone">Phone number *</label><input id="demo-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="+44 7460 045904" aria-describedby="demo-phone-note"><small class="demo-phone-note" id="demo-phone-note">Enter your country’s area code (e.g. +44, +61, +1)</small><small class="demo-phone-note demo-call-hours-note"><strong>Demo call availability:</strong> To comply with applicable telemarketing and automated calling regulations, demo calls are available between 8:00am and 8:00pm in the local time zone of the phone number provided. If you request a demo outside these hours, we’ll contact you during the next available calling window.</small></div>
-      </div>
-      <label class="demo-consent" for="demo-consent"><input id="demo-consent" name="consent" type="checkbox" required><span>I request one automated test call to the number provided. My details will be used to handle this request in accordance with the <a href="/#section-C3FYzlynDf" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
-      <button class="btn btn-primary sales-primary demo-submit" type="submit" id="demo-call-submit">Call Me for a Demo <span aria-hidden="true">↗</span></button>
-      <div class="demo-status info visible" id="demo-call-status" role="status" aria-live="polite">The voice-demo calling integration is not connected yet. This form will not initiate a call until the secure backend integration is configured.</div>
-     </form>
-    </article>
+   <div class="section-head"><span class="kicker">Experience the AI Sales Rep</span><h2>Start a conversation with the <span class="sales-gradient">Zailux AI Sales Rep.</span></h2><p>Try the interactive visualiser below to experience how the AI Sales Rep can follow up with a lead, understand their needs and guide the conversation towards a suitable next step.</p></div>
+   <div class="sales-widget-visualiser sales-widget-visualiser-demo">
+    <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b166cfa063a4e839b553c92"></script>
    </div>
   </div>
  </section>
@@ -727,75 +717,7 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
 </script>
 
 
-<script>
-(function(){
- function digitsOnly(value){return (value||'').replace(/[^0-9]/g,'');}
- function normalizePhone(raw){
-  var value=(raw||'').trim();
-  if(value.indexOf('00')===0)value='+'+value.slice(2);
-  if(value.charAt(0)!=='+')return '';
-  var digits=digitsOnly(value);
-  if(digits.length<7||digits.length>15)return '';
-  return '+'+digits;
- }
- function setupDemoForm(config){
-  var form=document.getElementById(config.formId);
-  if(!form)return;
-  var status=document.getElementById(config.statusId);
-  var button=document.getElementById(config.buttonId);
-  var endpoint=(window.ZAILUX_CONFIG&&window.ZAILUX_CONFIG[config.endpointKey])||document.querySelector('meta[name="'+config.metaName+'"]')?.content||'';
-  function showStatus(kind,message){status.className='demo-status visible '+kind;status.textContent=message;}
-  if(endpoint){status.className='demo-status';status.textContent='';}
-  form.addEventListener('submit',async function(e){
-   e.preventDefault();
-   var first=(document.getElementById(config.firstId).value||'').trim();
-   var last=(document.getElementById(config.lastId).value||'').trim();
-   var raw=(document.getElementById(config.phoneId).value||'').trim();
-   var consent=document.getElementById(config.consentId).checked;
-   var phone=normalizePhone(raw);
-   if(!first||!last){showStatus('error','Please enter your first and last name.');return;}
-   if(!phone){showStatus('error','Please enter a valid international phone number, including the + country code (for example, +447700900123).');return;}
-   if(!consent){showStatus('error',config.consentError);return;}
-   if(!endpoint){
-    showStatus('info',config.notConfigured);
-    return;
-   }
-   button.disabled=true;
-   var old=button.innerHTML;
-   button.textContent=config.loadingText;
-   showStatus('info',config.submittingText);
-   try{
-    var company=(document.getElementById('demo-company-name').value||'').trim();
-    var email=(document.getElementById('demo-email').value||'').trim();
-    var payload={first_name:first,last_name:last,company_name:company,email:email,phone_number_e164:phone,consent:true,request_type:config.requestType};
-    var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify(payload)});
-    var result={};try{result=await response.json()}catch(_){}
-    if(!response.ok||result.accepted!==true){
-     showStatus('error',result.message||config.failureText);
-    }else{
-     showStatus('success',config.successText);
-     form.reset();
-    }
-   }catch(err){
-    showStatus('error',config.failureText);
-   }finally{
-    button.disabled=false;
-    button.innerHTML=old;
-   }
-  });
- }
- setupDemoForm({
-  formId:'zailux-demo-call-form',statusId:'demo-call-status',buttonId:'demo-call-submit',
-  endpointKey:'demoCallEndpoint',metaName:'zailux-demo-call-endpoint',
-  firstId:'demo-first-name',lastId:'demo-last-name',phoneId:'demo-phone',consentId:'demo-consent',
-  requestType:'ai_sales_rep_test_call',loadingText:'Requesting Call…',submittingText:'Submitting your test-call request…',
-  consentError:'Please confirm that you are requesting an automated test call.',
-  notConfigured:'The voice-demo calling integration is not connected yet. No call has been placed. The secure backend endpoint must be configured before this form can trigger the AI agent.',
-  failureText:'We could not request your test call. No successful call request was confirmed. Please try again later.',
-  successText:'Your test call has been requested. Keep your phone nearby. This confirms the request was accepted, not that the call has connected or completed.'
- });
-})();
-</script>
+
 
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6ae5666303d93fc521e30094"></script>
 

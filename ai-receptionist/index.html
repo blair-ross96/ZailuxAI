@@ -125,8 +125,9 @@ body.platform-modal-open{overflow:hidden}
 
 .call-flow-more{border-color:rgba(162,89,255,.38);background:linear-gradient(155deg,rgba(36,18,58,.94),rgba(10,7,16,.98))}
 .call-flow-more .call-flow-number{font-size:18px}
+.call-flow-more-strip{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;padding:19px 24px;max-width:980px;border:1px solid rgba(162,89,255,.24);border-radius:15px;background:linear-gradient(100deg,rgba(36,18,58,.72),rgba(10,7,16,.82));text-align:center}.call-flow-more-strip strong{flex:0 0 auto;color:#d7c0ff;font-size:13px}.call-flow-more-strip span{color:#b8afc5;font-size:12px;line-height:1.65}
 /* Text-led industry call-flow cards */
-.call-flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.call-flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
 .call-flow-card{display:flex;flex-direction:column;padding:25px 23px 22px;border:1px solid rgba(162,89,255,.22);border-radius:19px;background:linear-gradient(155deg,rgba(20,12,29,.94),rgba(8,7,12,.98));box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 24px rgba(162,89,255,.045);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .call-flow-card:hover{transform:translateY(-4px);border-color:rgba(162,89,255,.48);box-shadow:0 18px 42px rgba(0,0,0,.32),0 0 28px rgba(162,89,255,.13)}
 .call-flow-topline{display:flex;align-items:center;gap:11px;margin-bottom:20px}
@@ -143,8 +144,8 @@ body.platform-modal-open{overflow:hidden}
 .call-flow-outcome strong{color:#c4a5ff;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .call-flow-outcome span{color:#e2dbea;font-size:12px;line-height:1.65}
 .call-flow-note{max-width:850px;margin:24px auto 0;text-align:center;color:#92879f;font-size:12px;line-height:1.7}
-@media(max-width:900px){.call-flow-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.call-flow-grid{grid-template-columns:1fr}.call-flow-card{padding:22px 20px}}
+@media(max-width:900px){.call-flow-grid{grid-template-columns:1fr 1fr}.call-flow-more-strip{align-items:flex-start;flex-direction:column;gap:5px}}
+@media(max-width:620px){.call-flow-grid{grid-template-columns:1fr}.call-flow-card{padding:22px 20px}.call-flow-more-strip{padding:17px 18px;text-align:left}}
 </style>
 </head>
 <body>
@@ -249,101 +250,47 @@ body.platform-modal-open{overflow:hidden}
   <div class="section-head">
    <span class="kicker">One receptionist, tailored to your workflow</span>
    <h2>Designed around <span class="gradient">your kind of business.</span></h2>
-   <p>From automotive and trades to property, beauty and professional services, Zailux can be tailored to the way your business handles enquiries. These examples are just a starting point — the call flow is built around your services, customers and day-to-day processes.</p>
+   <p>Every business handles enquiries differently. Zailux is configured around your services, customers and day-to-day processes — these are just a few examples of what that can look like.</p>
   </div>
   <div class="call-flow-grid">
    <article class="call-flow-card">
     <div class="call-flow-topline"><span class="call-flow-number">01</span><span class="call-flow-type">Bookings & vehicle enquiries</span></div>
     <h3>Automotive workshops</h3>
     <p class="call-flow-intro">Turn calls about servicing and repairs into organised bookings and useful job information.</p>
-    <div class="call-flow-detail">
-     <span class="call-flow-label">What the receptionist can do</span>
-     <ul>
-      <li>Understand whether the caller needs a service, repair or another type of work</li>
-      <li>Collect vehicle registration, make, model and a description of the issue</li>
-      <li>Ask which branch and appointment time the caller prefers</li>
-      <li>Check configured availability and book an appointment, or pass the details to your team</li>
-     </ul>
-    </div>
-    <div class="call-flow-outcome"><strong>Result</strong><span>Your team receives the reason for the visit, relevant vehicle details and a clear booking or follow-up action.</span></div>
+    <div class="call-flow-detail"><span class="call-flow-label">Your receptionist can</span><ul>
+     <li>Identify the service, repair or other work the caller needs</li><li>Collect the vehicle registration, make, model and issue</li><li>Check configured availability and arrange a booking or team follow-up</li>
+    </ul></div>
+    <div class="call-flow-outcome"><strong>The result</strong><span>Your team gets the key vehicle details and a clear next step before the customer arrives.</span></div>
    </article>
    <article class="call-flow-card">
     <div class="call-flow-topline"><span class="call-flow-number">02</span><span class="call-flow-type">New jobs & service requests</span></div>
-    <h3>Trades and home services</h3>
+    <h3>Trades & home services</h3>
     <p class="call-flow-intro">Capture the essentials when customers call about a job, quote or urgent issue.</p>
-    <div class="call-flow-detail">
-     <span class="call-flow-label">What the receptionist can do</span>
-     <ul>
-      <li>Identify the type of work required and ask a few relevant questions about the job</li>
-      <li>Collect the property location, contact details and preferred time for a visit</li>
-      <li>Record the caller's description of the issue and how urgent it is</li>
-      <li>Route urgent or specialist enquiries according to your instructions, or arrange a suitable next step</li>
-     </ul>
-    </div>
-    <div class="call-flow-outcome"><strong>Result</strong><span>Fewer details are lost between the first call and your team, making it easier to prioritise and follow up.</span></div>
+    <div class="call-flow-detail"><span class="call-flow-label">Your receptionist can</span><ul>
+     <li>Understand the type of work and ask relevant questions</li><li>Collect the property location and customer contact details</li><li>Record urgency and arrange the right follow-up or visit</li>
+    </ul></div>
+    <div class="call-flow-outcome"><strong>The result</strong><span>Better organised job enquiries, with the details your team needs to prioritise and respond.</span></div>
    </article>
    <article class="call-flow-card">
-    <div class="call-flow-topline"><span class="call-flow-number">03</span><span class="call-flow-type">Enquiries & consultations</span></div>
-    <h3>Professional services</h3>
-    <p class="call-flow-intro">Give prospective clients a helpful first point of contact and guide them towards the right person.</p>
-    <div class="call-flow-detail">
-     <span class="call-flow-label">What the receptionist can do</span>
-     <ul>
-      <li>Understand the reason for the enquiry and the type of help the caller is looking for</li>
-      <li>Capture relevant background information and the best way to contact them</li>
-      <li>Answer routine questions using the information and boundaries you provide</li>
-      <li>Arrange a consultation where configured, or pass the enquiry to the appropriate team member</li>
-     </ul>
-    </div>
-    <div class="call-flow-outcome"><strong>Result</strong><span>New enquiries are captured consistently and directed towards a relevant conversation with your team.</span></div>
-   </article>
-   <article class="call-flow-card">
-    <div class="call-flow-topline"><span class="call-flow-number">04</span><span class="call-flow-type">Property enquiries & viewings</span></div>
+    <div class="call-flow-topline"><span class="call-flow-number">03</span><span class="call-flow-type">Property enquiries & viewings</span></div>
     <h3>Real estate agencies</h3>
-    <p class="call-flow-intro">Make it easier to respond to buyers, sellers, landlords and tenants while your agents are out of the office.</p>
-    <div class="call-flow-detail">
-     <span class="call-flow-label">What the receptionist can do</span>
-     <ul>
-      <li>Identify whether the caller is buying, selling, renting or enquiring about property management</li>
-      <li>Capture preferred locations, property requirements, budget or key details about a property</li>
-      <li>Record the caller's contact details and the property they are asking about</li>
-      <li>Arrange a viewing or consultation where configured, or pass the enquiry to the right agent</li>
-     </ul>
-    </div>
-    <div class="call-flow-outcome"><strong>Result</strong><span>Agents receive organised enquiries and can focus on viewings, valuations and conversations with clients.</span></div>
+    <p class="call-flow-intro">Help buyers, sellers, landlords and tenants get a response while your agents are busy or out of the office.</p>
+    <div class="call-flow-detail"><span class="call-flow-label">Your receptionist can</span><ul>
+     <li>Identify whether the caller is buying, selling, renting or seeking management</li><li>Capture locations, requirements, budgets and property details</li><li>Arrange a viewing or consultation where configured, or notify the right agent</li>
+    </ul></div>
+    <div class="call-flow-outcome"><strong>The result</strong><span>Agents receive clearer, more complete enquiries and can focus on their clients.</span></div>
    </article>
    <article class="call-flow-card">
-    <div class="call-flow-topline"><span class="call-flow-number">05</span><span class="call-flow-type">Treatment enquiries & appointments</span></div>
-    <h3>Med spas and aesthetics clinics</h3>
-    <p class="call-flow-intro">Help clients explore your services and make appointment enquiries without tying up your front desk.</p>
-    <div class="call-flow-detail">
-     <span class="call-flow-label">What the receptionist can do</span>
-     <ul>
-      <li>Understand which treatment or service the caller is interested in</li>
-      <li>Share approved information about services, opening hours and appointment processes</li>
-      <li>Capture contact details and preferred appointment times</li>
-      <li>Book a consultation where configured, or direct treatment-specific and clinical questions to a qualified team member</li>
-     </ul>
-    </div>
-    <div class="call-flow-outcome"><strong>Result</strong><span>Enquiries are captured promptly and clients are guided towards the appropriate consultation or appointment.</span></div>
-   </article>
-   <article class="call-flow-card call-flow-more">
-    <div class="call-flow-topline"><span class="call-flow-number">+</span><span class="call-flow-type">And many more</span></div>
-    <h3>Your business could be next.</h3>
-    <p class="call-flow-intro">These are only a few examples. A Zailux receptionist can be adapted for many businesses that handle incoming calls and customer enquiries.</p>
-    <div class="call-flow-detail">
-     <span class="call-flow-label">Other possibilities include</span>
-     <ul>
-      <li>Hospitality, hotels and restaurants</li>
-      <li>Gyms, salons and wellness businesses</li>
-      <li>Home improvement, cleaning and maintenance</li>
-      <li>Education, automotive sales and local services</li>
-     </ul>
-    </div>
-    <div class="call-flow-outcome"><strong>Made to fit</strong><span>We shape the greeting, questions, information, bookings and handovers around your business — not a one-size-fits-all script.</span></div>
+    <div class="call-flow-topline"><span class="call-flow-number">04</span><span class="call-flow-type">Enquiries & appointments</span></div>
+    <h3>Appointment-led businesses</h3>
+    <p class="call-flow-intro">Give prospective clients a helpful first point of contact and guide them towards the right person or appointment.</p>
+    <div class="call-flow-detail"><span class="call-flow-label">Your receptionist can</span><ul>
+     <li>Understand the service, treatment or consultation the caller is interested in</li><li>Answer routine questions using the information you approve</li><li>Capture details, arrange appointments where configured and pass specialist questions to your team</li>
+    </ul></div>
+    <div class="call-flow-outcome"><strong>The result</strong><span>New enquiries are handled consistently and directed towards the right conversation or appointment.</span></div>
    </article>
   </div>
-  <p class="call-flow-note">
+  <div class="call-flow-more-strip"><strong>And many more.</strong><span>From hospitality, gyms and salons to education, home improvement and local services — your receptionist is shaped around the way your business works.</span></div>
  </div>
 </section>
   <div id="receptionist-live-demo" style="width:100%;max-width:100%;box-sizing:border-box;">

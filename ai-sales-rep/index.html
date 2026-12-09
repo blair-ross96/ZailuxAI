@@ -230,6 +230,15 @@ h1,h2,h3,.price{font-family:'Sora','Inter',sans-serif}
 
 .warm-lead-note{max-width:720px;margin:16px auto 0;color:#9f98ac;font-size:12px;line-height:1.75}.warm-lead-note strong{color:#d8b4fe}
 @media(max-width:720px){.hero-grid{max-width:100%}.hero-note{font-size:12px}.solar-transcript-scroll{height:520px;max-height:65vh;min-height:300px}.records-panel{gap:18px}}
+
+/* Centre each element independently in the single-column hero layout. */
+.hero-grid{width:min(100%,900px);margin-inline:auto;text-align:center}
+.hero-grid>div{width:100%;display:flex;flex-direction:column;align-items:center}
+.hero-grid .eyebrow{margin-inline:auto}
+.hero-grid h1{width:100%;max-width:880px;text-align:center;margin-left:auto;margin-right:auto}
+.hero-grid .hero-copy{width:100%;max-width:720px;text-align:center;margin-inline:auto}
+.hero-grid .hero-actions{width:100%;justify-content:center}
+.hero-grid .hero-note{width:100%;max-width:780px;text-align:center;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>

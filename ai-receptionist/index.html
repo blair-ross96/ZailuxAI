@@ -146,6 +146,18 @@ body.platform-modal-open{overflow:hidden}
 .call-flow-note{max-width:850px;margin:24px auto 0;text-align:center;color:#92879f;font-size:12px;line-height:1.7}
 @media(max-width:900px){.call-flow-grid{grid-template-columns:1fr 1fr}.call-flow-more-strip{align-items:flex-start;flex-direction:column;gap:5px}}
 @media(max-width:620px){.call-flow-grid{grid-template-columns:1fr}.call-flow-card{padding:22px 20px}.call-flow-more-strip{padding:17px 18px;text-align:left}}
+
+#call-logs-export .receptionist-export-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-top:34px}
+#call-logs-export .receptionist-export-image{padding:10px;border:1px solid rgba(139,92,246,.18);border-radius:18px;background:#f8f9fc;box-shadow:0 14px 40px rgba(0,0,0,.12);overflow:hidden}
+#call-logs-export .receptionist-export-image img{display:block;width:100%;height:auto;border-radius:10px}
+#call-logs-export .receptionist-export-copy{padding:26px;border:1px solid rgba(139,92,246,.18);border-radius:18px;background:rgba(255,255,255,.035)}
+#call-logs-export .receptionist-export-copy h3{font-size:25px;line-height:1.2;letter-spacing:-.03em;margin:12px 0}
+#call-logs-export .receptionist-export-copy>p{font-size:13px;line-height:1.75;color:var(--muted,#a9a1b5)}
+#call-logs-export .receptionist-export-copy .receptionist-export-note{font-size:11px;color:var(--muted,#a9a1b5);margin:12px 0}
+#call-logs-export .receptionist-export-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+#call-logs-export .receptionist-export-fields span{position:relative;padding-left:13px;color:var(--text,#e8e4ef);font-size:11px;line-height:1.4}
+#call-logs-export .receptionist-export-fields span:before{content:"";position:absolute;left:0;top:5px;width:5px;height:5px;border-radius:50%;background:#a78bfa}
+@media(max-width:800px){#call-logs-export .receptionist-export-layout{grid-template-columns:1fr;gap:22px}#call-logs-export .receptionist-export-copy{padding:20px}}
 </style>
 </head>
 <body>
@@ -241,7 +253,30 @@ body.platform-modal-open{overflow:hidden}
     </div>
    </div>
   </div>
-  
+ </div>
+</section>
+
+<section class="section" id="call-logs-export">
+ <div class="wrap">
+  <div class="section-head">
+   <span class="kicker">Call activity & reporting</span>
+   <h2>Every call. <span class="gradient">A complete record.</span></h2>
+   <p>Keep track of the calls your AI Receptionist handles, review activity and outcomes, and give your team access to useful information after every interaction.</p>
+  </div>
+  <div class="receptionist-export-layout">
+   <div class="receptionist-export-image">
+    <img src="../images/Call%20logs.png" alt="Zailux Voice AI call activity dashboard showing total calls, actions triggered, sentiment, completed calls and call duration" loading="lazy">
+   </div>
+   <div class="receptionist-export-copy">
+    <span class="kicker">CSV call log export</span>
+    <h3>Your call data. Ready to export.</h3>
+    <p>Export call records into a CSV spreadsheet for reporting, record-keeping and further analysis. Your team can review, filter and work with individual call details outside the dashboard.</p>
+    <p class="receptionist-export-note">Available fields depend on the call and your system configuration.</p>
+    <div class="receptionist-export-fields" aria-label="Fields available in call log exports">
+     <span>Call ID</span><span>Contact Name</span><span>Agent Name</span><span>Direction</span><span>Call Type</span><span>Trial Call</span><span>Status</span><span>From Number</span><span>Date</span><span>Duration</span><span>Executed Actions</span><span>Workflow Name</span><span>Summary</span><span>Transcript</span>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 

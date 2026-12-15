@@ -403,12 +403,10 @@ body.platform-modal-open{overflow:hidden}
 
 <section class="recorded-demos" id="recorded-demos" aria-labelledby="recorded-demos-title">
  <div class="wrap">
-  <div class="section-head"><span class="kicker">Listen anytime</span><h2 id="recorded-demos-title">Recorded <span class="gradient">demo calls.</span></h2><p>Listen to sample conversations to hear how a Zailux AI receptionist can greet callers, answer questions and guide enquiries.</p></div>
-  <div class="recorded-demo-grid">
-   <article class="recorded-demo-card"><div class="recorded-demo-icon" aria-hidden="true">♫</div><div><span class="recorded-demo-label">Sample call 01</span><h3>General Enquiry</h3><p>A sample conversation showing how an AI receptionist can handle a typical customer enquiry.</p></div><audio controls preload="none" aria-label="Listen to the general enquiry recorded demo"><source src="" type="audio/mpeg">Your browser does not support the audio player.</audio><p class="recorded-demo-placeholder">Audio file to be added.</p></article>
-   <article class="recorded-demo-card"><div class="recorded-demo-icon" aria-hidden="true">♫</div><div><span class="recorded-demo-label">Sample call 02</span><h3>Appointment Booking</h3><p>A sample conversation showing how a receptionist can help a caller move towards booking an appointment.</p></div><audio controls preload="none" aria-label="Listen to the appointment booking recorded demo"><source src="" type="audio/mpeg">Your browser does not support the audio player.</audio><p class="recorded-demo-placeholder">Audio file to be added.</p></article>
+  <div class="section-head"><span class="kicker">Listen anytime</span><h2 id="recorded-demos-title">Recorded <span class="gradient">demo call.</span></h2><p>Hear a sample conversation with Drive Away Autocare, a fictional car garage, and see how a Zailux AI receptionist can handle a customer enquiry.</p></div>
+  <div class="recorded-demo-grid recorded-demo-grid-single">
+   <article class="recorded-demo-card"><div class="recorded-demo-icon" aria-hidden="true">♫</div><div><span class="recorded-demo-label">AI receptionist sample call</span><h3>Drive Away Autocare</h3><p>A sample call demonstrating how an AI receptionist can answer enquiries for an automotive garage.</p></div><audio controls preload="none" aria-label="Listen to the Drive Away Autocare recorded demo"><source src="/images/drive-away-autocare-demo.mp3" type="audio/mpeg">Your browser does not support the audio player.</audio></article>
   </div>
-  
  </div>
 </section>
 
@@ -553,6 +551,9 @@ body.platform-modal-open{overflow:hidden}
 .clone-footer-copy{font:12px/1.5 Inter,sans-serif;color:#9ca3af;margin:0}
 @media(max-width:1000px){.clone-footer-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}.clone-footer-brand{grid-column:1/-1;max-width:420px}}
 @media(max-width:640px){.clone-footer{padding:36px 20px 22px}.clone-footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;padding-bottom:28px}.clone-footer-brand{grid-column:1/-1}.clone-footer-column h3{margin-bottom:12px}.clone-footer-links{gap:10px}.clone-footer-link{font-size:12.5px}.clone-footer-bottom{align-items:flex-start;flex-direction:column;gap:14px}}
+
+.recorded-demo-grid-single{grid-template-columns:minmax(0,760px);justify-content:center}
+.recorded-demo-grid-single .recorded-demo-card{width:100%}
 </style>
 
 <footer class="clone-footer">

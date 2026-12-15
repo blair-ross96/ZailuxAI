@@ -88,3 +88,8 @@ Use Stripe test card details only. Verify the seven-day trial, first subscriptio
 4. Configure a customer portal after a secure customer-authentication route is available.
 5. Add the Tools & Add-ons catalogue and decide how usage above included call minutes will be measured and billed.
 6. Before live payments, verify the legal merchant details and review VAT registration obligations. The current setup deliberately leaves automatic tax off.
+
+
+## Public endpoint protection
+
+Before adding the Worker URL to the public website, create a Cloudflare rate-limiting rule for `/create-checkout-session` to reduce automated session spam. Keep the allowed-origin list restricted to the Zailux website domains. The origin check is a browser CORS control, not authentication, so the rate-limit rule is an additional safeguard.

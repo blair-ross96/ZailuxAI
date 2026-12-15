@@ -1,95 +1,69 @@
-# Zailux Stripe Worker — Sandbox Deployment
+# Zailux Stripe — Sales-led invoicing setup (sandbox)
 
-This Worker is separate from the existing `zailux-form-connector`. Do not replace or overwrite the enquiry-form Worker.
+## Operating model
 
-## Current scope
+Zailux sells through calls and personal follow-up. Customers must not be able to start a plan or subscribe directly from the public website.
 
-- Uses the Stripe **Zailux sandbox** catalogue and test Price IDs.
-- Creates hosted Stripe Checkout Sessions for AI Receptionist, AI Sales Rep, Complete Package and Business Growth Suite.
-- Automatically selects GBP, AUD, USD or EUR from the visitor's country unless the website passes the customer's manual currency selection.
-- Applies a seven-day free trial to AI Receptionist, AI Sales Rep and Complete Package. Business Growth Suite has no trial configured.
-- Collects a payment method during trial signup.
-- Adds the one-time setup fee to the first post-trial subscription invoice, only for the three AI service plans. It does this from the `invoice.created` webhook while that invoice is still a draft.
-- Does **not** enable Stripe Tax.
-- Does not yet connect Stripe events to Zailux account provisioning, GoHighLevel, customer login or an automated customer portal.
+- No public Buy Now, Subscribe or Checkout buttons.
+- No public Stripe Checkout links.
+- Blair creates the customer and starts the agreed billing arrangement in Stripe after or during the sales call.
+- Stripe emails the customer an invoice with a hosted invoice payment page.
+- For ongoing monthly plans, use a Stripe subscription with invoice collection (rather than automatic card collection).
+- Standalone or bespoke charges are sent as one-off invoices from the Dashboard.
 
-## Deploy a separate Cloudflare Worker
+## Current Stripe catalogue
 
-Create a new Worker named `zailux-stripe-api` and use `workers/stripe/index.js` as its entrypoint. Keep it separate from `zailux-form-connector`.
+All the following products and prices exist in the Zailux sandbox (test mode), not live mode:
 
-Set these Worker secrets (never put them in GitHub or website JavaScript):
+| Product | GBP | AUD | USD | EUR |
+|---|---:|---:|---:|---:|
+| AI Receptionist | £309/month | A$599/month | $429/month | €369/month |
+| AI Sales Rep | £309/month | A$599/month | $429/month | €369/month |
+| Complete Package | £519/month | A$999/month | $719/month | €609/month |
+| Business Growth Suite | £262/month | A$496/month | $349/month | €314/month |
+| Service setup fee | £209 one-off | A$399 one-off | $279 one-off | €239 one-off |
 
-- `STRIPE_SECRET_KEY`: the **test-mode** secret key for the Zailux sandbox account.
-- `STRIPE_WEBHOOK_SECRET`: the signing secret generated for the Stripe test-mode webhook endpoint after the Worker has been deployed.
+AI Receptionist, AI Sales Rep and Complete Package advertise a seven-day free trial. Business Growth Suite currently has no trial advertised.
 
-Set these optional Worker variables:
+The customer should receive no invoice/payment request before the sales call and agreement. The seven-day trial and setup-fee timing should then be applied to the agreed arrangement.
 
-- `ALLOWED_ORIGINS`: `https://zailux.ai,https://www.zailux.ai`
-- `STRIPE_API_VERSION`: `2026-11-18.endive`
+## Creating a customer subscription with invoices
 
-With Wrangler, the basic deployment sequence is:
+Use the Stripe Dashboard in the Zailux sandbox account:
 
-```bash
-npx wrangler login
-npx wrangler deploy workers/stripe/index.js --name zailux-stripe-api --compatibility-date 2026-12-15
-npx wrangler secret put STRIPE_SECRET_KEY --name zailux-stripe-api
-npx wrangler secret put STRIPE_WEBHOOK_SECRET --name zailux-stripe-api
-```
+1. Create or find the customer using their legal/business name and invoice email.
+2. Create a subscription for the agreed Zailux product and currency-specific monthly Price.
+3. Set collection to **Send invoice** (not automatic card collection).
+4. Set payment terms to the agreed number of days. Do not assume a default until Zailux has chosen its terms.
+5. For AI Receptionist, AI Sales Rep and Complete Package, apply the agreed seven-day trial.
+6. Add the corresponding one-time Service setup fee to the first paid invoice after the trial. Review the upcoming invoice before sending/finalising it to confirm the fee is included only once and is not billed during the trial.
+7. Check the invoice email and customer details, then send the invoice.
 
-Set `ALLOWED_ORIGINS` and `STRIPE_API_VERSION` as Worker variables in the Cloudflare dashboard (or with Wrangler vars). Use the Worker URL Cloudflare assigns, for example `https://zailux-stripe-api.<your-workers-subdomain>.workers.dev`.
+Stripe subscriptions can generate an invoice each billing cycle and either send the invoice to the customer or charge a saved payment method. The Zailux workflow is to send invoices.
 
-## Configure the Stripe test webhook
+## One-off invoices
 
-In the Stripe Dashboard, make sure **test mode** is selected for the Zailux sandbox account. Add a webhook endpoint:
+For standalone or bespoke charges:
 
-`https://zailux-stripe-api.<your-workers-subdomain>.workers.dev/webhook`
+1. Find or create the customer.
+2. Create an invoice in the Stripe Dashboard.
+3. Add the relevant product/one-off item and set the correct currency.
+4. Review the description, amounts, payment terms and recipient.
+5. Send the invoice.
 
-Subscribe to:
+## Important safeguards
 
-- `invoice.created`
+- Stripe is connected to the **Zailux sandbox** only for this work. Do not use live-mode products or payment keys for testing.
+- Stripe Tax is not enabled for Zailux billing at this stage. No UK VAT registration has been recorded, and no registration should be added unless Zailux actually registers with HMRC.
+- Do not add public checkout links or direct website subscription buttons.
+- Keep the existing `zailux-form-connector` unchanged. It is unrelated to Stripe invoicing.
+- Customer portal, automated customer onboarding/provisioning, and payment status sync with Zailux are not yet configured.
 
-Copy the signing secret that Stripe displays and save it as the Cloudflare secret `STRIPE_WEBHOOK_SECRET`.
+## Next work
 
-Stripe sends `invoice.created` while the invoice is still draft and gives the integration a window to add the setup fee before automatic finalisation. The Worker checks that the invoice is the first subscription-cycle invoice and that the subscription still has a setup fee pending. It uses an idempotency key to avoid duplicate setup-fee line items when Stripe retries a webhook.
-
-## Test the Worker
-
-Check health:
-
-```bash
-curl https://zailux-stripe-api.<your-workers-subdomain>.workers.dev/health
-```
-
-Create a sandbox Checkout Session:
-
-```bash
-curl -X POST https://zailux-stripe-api.<your-workers-subdomain>.workers.dev/create-checkout-session \
-  -H 'Origin: https://zailux.ai' \
-  -H 'Content-Type: application/json' \
-  -d '{"plan":"ai_receptionist","currency":"gbp","email":"test@example.com"}'
-```
-
-Supported plan keys:
-
-- `ai_receptionist`
-- `ai_sales_rep`
-- `complete_package`
-- `business_growth_suite`
-
-Supported currency values: `gbp`, `aud`, `usd`, `eur`.
-
-Use Stripe test card details only. Verify the seven-day trial, first subscription invoice, setup-fee line item on the first post-trial invoice, cancellation during trial and failed-payment handling. Do not switch the Worker to a live Stripe key during testing.
-
-## Remaining integration work
-
-1. Deploy this Worker and record its actual URL.
-2. Add the Worker URL to the relevant website pricing buttons and connect the site's currency selector to the Checkout request.
-3. Add subscription lifecycle handling and Zailux customer onboarding/provisioning.
-4. Configure a customer portal after a secure customer-authentication route is available.
-5. Add the Tools & Add-ons catalogue and decide how usage above included call minutes will be measured and billed.
-6. Before live payments, verify the legal merchant details and review VAT registration obligations. The current setup deliberately leaves automatic tax off.
-
-
-## Public endpoint protection
-
-Before adding the Worker URL to the public website, create a Cloudflare rate-limiting rule for `/create-checkout-session` to reduce automated session spam. Keep the allowed-origin list restricted to the Zailux website domains. The origin check is a browser CORS control, not authentication, so the rate-limit rule is an additional safeguard.
+1. Review the catalogue and invoice descriptions in the Stripe Dashboard.
+2. Decide the standard invoice payment terms (for example, the number of days after issue).
+3. Run a sandbox test with a test customer: create a subscription using **Send invoice**, then inspect the trial and first post-trial invoice.
+4. Confirm how one-off setup fees should be applied on that first paid invoice.
+5. Once the process is tested, decide whether a small private admin tool is worthwhile for creating customers, subscriptions and invoices. This tool must be staff-only and must never create public self-service checkout.
+6. Before live payments, verify the legal merchant details and obtain appropriate tax advice about the UK VAT position.

@@ -242,7 +242,7 @@ async function addSetupFeeToFirstPaidInvoice(invoice, env) {
   await stripe(env, "POST", "/invoiceitems", {
     customer: invoice.customer,
     invoice: invoice.id,
-    price: setupPrice,
+    pricing: { price: setupPrice },
     description: "One-time Zailux service setup fee",
     metadata: {
       zailux_item_type: "service_setup_fee",

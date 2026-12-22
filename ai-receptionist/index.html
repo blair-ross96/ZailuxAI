@@ -193,7 +193,7 @@ body.platform-modal-open{overflow:hidden}
   </div>
   <div class="hero-art" aria-label="Illustration of an AI receptionist handling a call">
    <div class="hero-voice-widget" style="width:100%;min-height:360px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;">
-    <script defer src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6af2e121e1790c547599d42b"></script>
+    <div data-zailux-lazy-widget data-widget-id="6af2e121e1790c547599d42b" data-widget-label="AI Receptionist" aria-label="Interactive Zailux AI Receptionist demo"></div>
    </div>
   </div>
  </div>
@@ -382,7 +382,7 @@ body.platform-modal-open{overflow:hidden}
       </div>
       <div class="demo-panel" id="receptionist-demo-widget">
         <div class="demo-art demo-widget-container" aria-label="Interactive Zailux AI voice demo">
-          <script defer src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6af2e121e1790c547599d42b"></script>
+          <div data-zailux-lazy-widget data-widget-id="6af2e121e1790c547599d42b" data-widget-label="AI Receptionist" aria-label="Interactive Zailux AI Receptionist demo"></div>
         </div>
         <div class="demo-copy">
           <h3>Meet the Zailux AI Receptionist</h3>
@@ -642,5 +642,24 @@ body.platform-modal-open{overflow:hidden}
  document.addEventListener('keydown',function(event){if(modal.classList.contains('is-open')&&event.key==='Escape')closeModal();});
 })();
 document.querySelectorAll('[data-audio-player]').forEach(function(player){const audio=player.querySelector('audio'),play=player.querySelector('.recorded-audio-play'),icon=player.querySelector('.recorded-audio-play-icon'),progress=player.querySelector('.recorded-audio-progress'),current=player.querySelector('[data-current-time]'),duration=player.querySelector('[data-duration]'),volume=player.querySelector('.recorded-audio-volume');const fmt=function(v){if(!Number.isFinite(v))return '0:00';return Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');};audio.addEventListener('loadedmetadata',function(){duration.textContent=fmt(audio.duration);});audio.addEventListener('timeupdate',function(){current.textContent=fmt(audio.currentTime);progress.value=audio.duration?(audio.currentTime/audio.duration)*100:0;});audio.addEventListener('play',function(){icon.textContent='Ⅱ';play.setAttribute('aria-label','Pause recorded demo');});audio.addEventListener('pause',function(){icon.textContent='▶';play.setAttribute('aria-label','Play recorded demo');});play.addEventListener('click',function(){if(audio.paused)audio.play().catch(function(){});else audio.pause();});progress.addEventListener('input',function(){if(Number.isFinite(audio.duration))audio.currentTime=(Number(progress.value)/100)*audio.duration;});volume.addEventListener('click',function(){audio.muted=!audio.muted;volume.textContent=audio.muted?'◖×':'◖))';volume.setAttribute('aria-label',audio.muted?'Unmute audio':'Mute audio');});});</script>
+<script>
+(function(){'use strict';
+var selector='[data-zailux-lazy-widget]';
+function prefetch(shell){if(shell.dataset.prefetched)return;shell.dataset.prefetched='1';['https://widgets.leadconnectorhq.com/loader.js','https://widgets.leadconnectorhq.com/chat-widget/loader.js'].forEach(function(url){if(document.querySelector('link[data-zailux-prefetch="'+url+'"]'))return;var l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=url;l.dataset.zailuxPrefetch=url;document.head.appendChild(l);});}
+function activate(shell){if(shell.dataset.started)return;shell.dataset.started='1';var s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.async=true;s.dataset.resourcesUrl='https://widgets.leadconnectorhq.com/chat-widget/loader.js';s.dataset.widgetId=shell.dataset.widgetId;shell.replaceChildren(s);shell.classList.add('zailux-widget-loading');shell.setAttribute('aria-busy','true');var timer=setTimeout(function(){shell.classList.remove('zailux-widget-loading');shell.removeAttribute('aria-busy');},12000);s.addEventListener('load',function(){clearTimeout(timer);shell.classList.remove('zailux-widget-loading');shell.removeAttribute('aria-busy');},{once:true});s.addEventListener('error',function(){clearTimeout(timer);shell.dataset.started='';shell.classList.remove('zailux-widget-loading');shell.removeAttribute('aria-busy');shell.innerHTML='<div class="zailux-widget-placeholder"><p>The live demo could not load just now.</p><button type="button" data-zailux-start>Try loading again</button></div>';},{once:true});}
+function init(){var shells=document.querySelectorAll(selector);shells.forEach(function(shell){shell.classList.add('zailux-widget-shell');var label=shell.dataset.widgetLabel||'interactive AI demo';shell.innerHTML='<div class="zailux-widget-placeholder"><span class="zailux-widget-kicker">LIVE INTERACTIVE DEMO</span><p>Try the Zailux '+label+'.</p><button type="button" data-zailux-start>Start the live demo <span aria-hidden="true">→</span></button><small>The interactive demo loads when you choose to start.</small></div>';shell.addEventListener('click',function(e){if(e.target.closest('[data-zailux-start]'))activate(shell);});});if(!('IntersectionObserver'in window))return;var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){prefetch(e.target);io.unobserve(e.target);}});},{rootMargin:'500px 0px'});shells.forEach(function(x){io.observe(x);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+<style>
+.zailux-widget-shell{min-height:inherit;width:100%;height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.zailux-widget-placeholder{width:100%;min-height:280px;padding:30px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;color:#fff;background:radial-gradient(ellipse at 50% 0%,rgba(162,89,255,.17),transparent 68%),linear-gradient(145deg,rgba(20,12,32,.96),rgba(7,7,11,.98));border:1px solid rgba(162,89,255,.22);border-radius:18px}
+.zailux-widget-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#c4a5ff}
+.zailux-widget-placeholder p{margin:0;color:#e8e1f2;font-size:16px;line-height:1.5}
+.zailux-widget-placeholder button{min-height:46px;padding:12px 20px;border:0;border-radius:11px;background:#8b5cf6;color:#fff;font:700 14px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(139,92,246,.22)}
+.zailux-widget-placeholder button:hover{background:#9a70ff}
+.zailux-widget-placeholder small{max-width:300px;color:#a79bb7;font-size:11px;line-height:1.5}
+.zailux-widget-loading:after{content:'Connecting to the live demo…';display:block;color:#c4a5ff;font-size:12px;text-align:center;padding:10px}
+</style>
 </body>
 </html>
